@@ -1,0 +1,102 @@
+﻿@model TransactionsViewModel
+
+@section title {
+    <h3 class="mb-6 text-center text-xl font-semibold print:text-left print:mb-2">Transactions Report</h3>
+}
+
+<!-- This section will be hidden in print -->
+
+<div class="relative w-full print:hidden">
+    <form method="post" asp-controller="transactions" asp-action="search" id="transactions" class="space-y-4 rounded-lg bg-white p-6 shadow-md">
+        <div class="relative grid grid-cols-1 gap-4 md:grid-cols-5">
+            <div class="text-xs">
+                <label asp-for="CashierName" class="font-medium text-gray-700">Cashier Name</label>
+                <input asp-for="CashierName" class="mt-1 w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-blue-500 focus:border-blue-500" type="text" />
+            </div>
+
+            <div class="text-xs">
+                <label asp-for="StartDate" class="font-medium text-gray-700">Start Date</label>
+                <input asp-for="StartDate" class="mt-1 w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-blue-500 focus:border-blue-500" type="date" />
+            </div>
+
+            <div class="text-xs">
+                <label asp-for="EndDate" class="font-medium text-gray-700">End Date</label>
+                <input asp-for="EndDate" class="mt-1 w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-blue-500 focus:border-blue-500" type="date" />
+            </div>
+
+            <div class="flex items-end">
+                <button type="submit" class="w-full rounded-md bg-blue-600 px-4 py-2 text-xs text-white transition hover:bg-blue-700">
+                    Search
+                </button>
+            </div>
+
+            <div class="flex items-end">
+                <button id="print" type="button" class="w-full rounded-md bg-blue-600 px-4 py-2 text-xs text-white transition hover:bg-blue-700">
+                    Print
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<br />
+
+<!-- Only visible if there are transactions -->
+
+@if (Model.Transactions != null)
+{
+    <!-- This section remains visible in print -->
+
+    <div class="mt-4 w-full overflow-x-auto rounded-lg bg-white shadow-md print:shadow-none print:overflow-visible print:bg-transparent">
+        <table class="min-w-full divide-y divide-gray-200 print:divide-none">
+            <thead class="bg-gray-100 text-xs font-bold print:bg-transparent">
+                <tr>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Date Time</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Cashier Name</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Nama Produk</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Produk Sebelum Terjual</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Produk Terjual</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Sisa Produk</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Harga</th>
+                    <th class="px-4 py-2 text-left tracking-wider text-gray-700">Total</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 bg-white print:divide-gray-300 print:bg-transparent">
+                @foreach (var tran in Model.Transactions)
+                {
+                    <tr class="text-xs hover:bg-gray-50 print:hover:bg-transparent">
+                        <td class="px-4 py-2 whitespace-nowrap">@tran.TimeStamp.ToString("yyyy-MM-dd hh:mm")</td>
+                        <td class="px-4 py-2 whitespace-nowrap">@tran.CashierName</td>
+                        <td class="px-4 py-2 whitespace-nowrap">@tran.ProductName</td>
+                        <td class="px-4 py-2">@tran.BeforeQuantity</td>
+                        <td class="px-4 py-2">@tran.SoldQuantity</td>
+                        <td class="px-4 py-2">@(tran.BeforeQuantity - tran.SoldQuantity)</td>
+                        <td class="px-4 py-2">@(string.Format("{0:c}", tran.Price))</td>
+                        <td class="px-4 py-2">@(string.Format("{0:c}", tran.SoldQuantity * tran.Price))</td>
+                    </tr>
+                }
+            </tbody>
+
+            <tfoot class="bg-gray-100 text-xs print:bg-transparent">
+                <tr>
+                    <td class="px-4 py-2" colspan="6"></td>
+                    <td class="px-4 py-2 text-right font-semibold">Grand Total</td>
+                    <td class="px-4 py-2 font-bold text-blue-600 print:text-black">
+                        @(string.Format("{0:c}", Model.Transactions.Sum(x => x.Price * x.SoldQuantity)))
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(function () {
+            $("#print").on("click", function () {
+                window.print();
+            });
+        });
+    </script>
+}

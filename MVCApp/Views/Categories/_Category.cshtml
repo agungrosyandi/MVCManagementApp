@@ -1,0 +1,74 @@
+﻿@using CoreBusiness.DTO.Categories
+@model CoreBusiness.DTO.Categories.CategoryBaseDto
+
+@{
+  
+    string action = ViewBag.Action ?? string.Empty;
+
+    string buttonText = action?.ToLower() == "edit" ? "Update" : "Add";
+}
+
+
+<div class="relative flex w-full flex-col gap-3 lg:h-[70vh] lg:flex-row">
+
+    <!-- IMAGE ----------------->
+
+    <div class="w-[100%]">
+        <img class="relative h-full w-full rounded-xl object-cover" src="@Url.Content("~/lib/image/image-1.jpg")" alt="My Image" />
+    </div>
+
+    <!-- FORM ----------------->
+
+    <form method="post"
+          asp-controller="Categories"
+          asp-action="@(Model is CoreBusiness.DTO.Categories.UpdateCategoryDto ? "Edit" : "Add")"
+          class="mx-auto w-full space-y-6 rounded-xl bg-white p-8 shadow-md">
+
+
+        <!-- VALIDATION WARNING -->
+
+        @Html.AntiForgeryToken()
+
+        <div class="text-red-400" asp-validation-summary="All"></div>
+
+
+        <!-- RECORD VALIDATION EDIT SUBMIT -->
+
+        @if (Model is UpdateCategoryDto updateModel)
+        {
+            <input type="hidden" name="CategoryId" value="@updateModel.CategoryId" />
+        }
+
+        <!-- NAME -->
+
+        <div>
+            <label asp-for="Name" class="mb-2 block text-xs font-medium text-gray-700"></label>
+
+            <input asp-for="Name"
+                   type="text"
+                   class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                   placeholder="Enter category name" />
+
+            <span class="text-xs text-red-400" asp-validation-for="Name"></span>
+        </div>
+
+        <!-- DESCRIPTION -->
+
+        <div>
+            <label asp-for="Description" class="mb-2 block text-xs font-medium text-gray-700"></label>
+
+            <input asp-for="Description"
+                   type="text"
+                   class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                   placeholder="Enter category description" />
+
+            <span class="text-xs text-red-400" asp-validation-for="Description"></span>
+        </div>
+
+        <button type="submit" class="btn btn-neutral w-full text-xs">@buttonText</button>
+    </form>
+
+
+</div>
+
+

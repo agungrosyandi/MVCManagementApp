@@ -1,0 +1,91 @@
+﻿@model ProductViewModel
+
+
+@{
+    string action = ViewBag.Action ?? string.Empty;
+}
+
+
+
+<form method="post" asp-controller="products" asp-action="@action" class="mx-auto w-full space-y-6 rounded-xl bg-white p-8 shadow-md">
+
+    <!-- Partial view -->
+
+    @if (action?.ToLower() == "edit")
+    {
+        <input type="hidden" asp-for="Product.ProductId" />
+    }
+
+    <!-- all warning typed form -->
+
+    <div class="text-red-400" asp-validation-summary="All"></div>
+
+    <!-- Category -->
+
+    <div>
+        <label asp-for="Product.CategoryId" class="mb-3 block text-xs font-medium text-gray-700"></label>
+        <select asp-for="Product.CategoryId" class="w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <option>- Please Select -</option>
+            @if (Model.Categories != null && Model.Categories.Any())
+            {
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.CategoryId">@cat.Name</option>
+                }
+            }
+        </select>
+    </div>
+
+    <!-- warning category form -->
+
+    <div>
+        <span class="text-red-400" asp-validation-for="Product.CategoryId"></span>
+    </div>
+
+
+    <!-- Name -->
+
+    <div>
+        <label asp-for="Product.Name" class="mb-3 block text-xs font-medium text-gray-700"></label>
+        <input type="text" asp-for="Product.Name" class="w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+    </div>
+
+    <!-- warning name form -->
+
+    <div>
+        <span class="text-red-400" asp-validation-for="Product.Name"></span>
+    </div>
+
+    <!-- Price -->
+
+    <div>
+        <label asp-for="Product.Price" class="mb-3 block text-xs font-medium text-gray-700"></label>
+        <input type="number" asp-for="Product.Price" step="any" class="w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+    </div>
+
+    <!-- warning price form -->
+
+    <div>
+        <span class="text-red-400" asp-validation-for="Product.Price"></span>
+    </div>
+
+    <!-- Quantity -->
+
+    <div>
+        <label asp-for="Product.Quantity" class="mb-3 block text-xs font-medium text-gray-700"></label>
+        <input type="number" asp-for="Product.Quantity" min="1" class="w-full rounded-md border-gray-300 p-2 shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+    </div>
+
+    <!-- warning quantity form -->
+
+    <div>
+        <span class="text-red-400" asp-validation-for="Product.Quantity"></span>
+    </div>
+
+    <!-- Submit Button -->
+
+    <div>
+        <button type="submit" class="w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-xs font-semibold text-white transition duration-300 hover:bg-blue-700">Save</button>
+    </div>
+
+</form>

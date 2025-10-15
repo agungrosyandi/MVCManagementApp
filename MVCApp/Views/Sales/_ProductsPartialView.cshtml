@@ -1,0 +1,40 @@
+﻿@using CoreBusiness.Model
+@model IEnumerable<Product>
+
+@if (Model is not null && Model.Any())
+{
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200 rounded-lg shadow-md">
+            <thead class="bg-gray-100">
+                <tr class="text-left text-xs text-gray-700">
+                    <th class="px-6 py-3 font-bold tracking-wider">
+                       Produk
+                    </th>
+                    <th class="px-6 py-3 font-bold tracking-wider">
+                        Jumlah Tersedia
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 bg-white">
+                @foreach (var product in Model)
+                {
+                    <tr class="selectable-product cursor-pointer hover:bg-yellow-400" 
+                        product-id="@product.ProductId">
+                        <td class="px-6 py-4 text-xs whitespace-nowrap text-gray-900">
+                            @product.Name
+                        </td>
+                        <td class="px-6 py-4 text-xs whitespace-nowrap text-gray-900">
+                            @product.Quantity
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="mt-4 rounded-md border border-gray-200 bg-gray-50 p-4 text-gray-600">
+     Product Not Available
+    </div>
+}

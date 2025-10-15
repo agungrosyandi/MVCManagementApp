@@ -1,0 +1,155 @@
+﻿@model SalesViewModel
+
+@section title {
+	<div class="flex w-full flex-row items-center justify-between gap-5">
+		<h3 class="text-base font-bold">Cashier Console</h3>
+		<div class="flex flex-row items-center gap-3">
+			<h1 class="text-xs font-bold">Cashier Name: </h1>
+			<h1 class="text-xs font-bold">@User?.Identity?.Name </h1>
+		</div>
+	</div>
+}
+
+<br />
+
+<section class="relative w-full">
+	<div class="flex flex-col justify-between gap-3 lg:flex-row">
+		<div>
+			<div>
+				<!-- type danger validation -->
+
+				<div class="mb-5 text-xs text-red-400" asp-validation-summary="All"></div>
+
+				<!-- Category selection -->
+
+				<select asp-for="SelectedCategoryId" class="w-full rounded-md border-gray-300 p-2 text-xs shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+					<option>- Select Category -</option>
+
+					@if (Model.Categories != null && Model.Categories.Any())
+					{
+						@foreach (var cat in Model.Categories)
+						{
+							<option value="@cat.CategoryId">@cat.Name</option>
+						}
+					}
+
+				</select>
+			</div>
+
+			<br />
+
+			<!-- Partial view category from jquery in below -->
+
+			<div id="productsPartial"></div>
+
+			<!-- Partial view product from jquery in below -->
+
+			<div id="productsDetailsPartial"></div>
+
+			<!-- input sales form -->
+
+			<form class="mx-auto max-w-md space-y-4 rounded-xl bg-white p-6 px-[10%] shadow-lg" 
+				  method="post" 
+				  asp-controller="sales" 
+				  asp-action="sell" 
+				  id="formSale">
+
+				@Html.AntiForgeryToken()
+
+
+				<input asp-for="SelectedProductId" type="hidden" />
+
+				<input asp-for="SelectedCategoryId" type="hidden" />
+			
+
+				<h2 class="border-b pb-2 text-xs font-semibold text-gray-800">Input Products</h2>
+
+
+				<div class="flex items-center gap-5 space-y-1 text-xs">
+					<label class="block font-medium text-gray-700" asp-for="QuantityToSell"></label>
+					<input class="w-full rounded-md border border-gray-300 bg-gray-100 px-3 py-2 text-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none" asp-for="QuantityToSell" type="number" min="1" />
+				</div>
+
+				<input class="w-full cursor-pointer rounded-lg bg-black p-3 text-xs font-semibold text-white transition duration-300 hover:bg-blue-700" 
+					   type="submit" 
+					   value="submit" />
+			</form>
+		</div>
+
+
+		<div>
+			<!-- invoke from TransactionsViewComponent.cs -->
+
+			@await Component.InvokeAsync("Transactions", "cashier1")
+		</div>
+
+	</div>
+</section>
+
+@section Scripts {
+	<script>
+
+			$(function () {
+
+			// initialize form
+
+			$("#formSale").hide();
+			$("#QuantityToSell").val("");
+
+			// Get the initial category value from the hidden input (this has the server value)
+
+			let hiddenCategoryValue = $("input[name='SelectedCategoryId']").val();
+
+			// If there's a value from the server, set it in the dropdown
+
+			if (hiddenCategoryValue && hiddenCategoryValue > 0) {
+				$("#SelectedCategoryId").val(hiddenCategoryValue);
+				loadProducts(hiddenCategoryValue);
+			}
+
+			// handle category selection
+
+			$("#SelectedCategoryId").on("change", function() {
+				let selectedValue = $(this).val();
+
+				// Update the hidden input to match the dropdown selection
+				$("input[name='SelectedCategoryId']").val(selectedValue);
+
+				// Load products
+				loadProducts(selectedValue);
+			})
+
+			// handle product selection
+
+			$("#productsPartial").on("click", "tr.selectable-product", function() {
+
+				$("tr.selectable-product").removeClass("text-yellow-100");
+				$(this).addClass("text-yellow-100");
+
+				let productId = $(this).attr("product-id");
+
+				$("#productsDetailsPartial").load(`/sales/SellProductsPartial?productId=${productId}`);
+
+				if (productId > 0) {
+					$("#SelectedProductId").val(productId)
+					$("#formSale").show();
+				}
+
+				if (productId == 0) {
+					$("#SelectedProductId").val("")
+					$("#formSale").hide();
+				}
+			})
+		});
+
+		function loadProducts(categoryId) {
+			if (categoryId && categoryId > 0) {
+				$("#productsPartial").load(`/sales/ProductsByCategoryPartial?categoryId=${categoryId}`);
+				$("#productsDetailsPartial").html("");
+				$("#formSale").hide();
+			}
+		}
+	
+	</script>
+}

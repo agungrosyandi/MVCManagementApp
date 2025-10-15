@@ -1,0 +1,71 @@
+﻿@model CoreBusiness.DTO.Auth.RegisterUserDto
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+
+<div class="relative flex w-full flex-col gap-3 lg:min-h-[70vh] lg:flex-row">
+
+    <!-- image ----------------->
+
+    <div class="w-[100%]">
+        <img class="relative h-full w-full rounded-xl object-cover" src="@Url.Content("~/lib/image/image-1.jpg")" alt="My Image" />
+    </div>
+
+    <!-- FORM ----------------->
+
+    <form asp-controller="Register" 
+          asp-action="SubmitRegister" 
+          method="post" 
+          class="mx-auto w-full space-y-6 rounded-xl bg-white p-8 shadow-md">
+
+
+        <!-- Show all model-level errors -->
+
+        <div asp-validation-summary="All" class="mb-4 text-xs font-bold text-red-500"></div>
+
+        <!-- FORM REGISTER ----------------->
+    
+        <div>
+            <label asp-for="Name" class="mb-2 block text-xs font-medium text-gray-700"></label>
+            <input asp-for="Name" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="Name" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <div>
+            <label asp-for="Email" class="mb-2 block text-xs font-medium text-gray-700"></label>
+            <input asp-for="Email" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="Email" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <div>
+            <label asp-for="Password" class="mb-2 block text-xs font-medium text-gray-700"></label>
+            <input asp-for="Password" type="password" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="Password" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <div>
+            <label asp-for="ConfirmPassword" class="mb-2 block text-xs font-medium text-gray-700"></label>
+            <input asp-for="ConfirmPassword" type="password" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="ConfirmPassword" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <button type="submit" class="btn btn-neutral w-full text-xs">
+             Register
+        </button>
+
+        <p class="mt-4 text-center text-xs text-gray-600">
+             Already have a account ??
+            <a asp-controller="Login" asp-action="Index" class="font-bold text-indigo-600 hover:underline">Login here</a>
+        </p>
+
+    </form>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+}
+

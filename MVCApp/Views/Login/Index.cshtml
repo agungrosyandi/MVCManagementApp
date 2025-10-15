@@ -1,0 +1,70 @@
+﻿@model CoreBusiness.DTO.Auth.LoginUserDto
+
+@{
+    ViewData["Title"] = "Login";
+ 
+}
+
+<div class="relative flex w-full flex-col gap-3 lg:h-[70vh] lg:flex-row">
+     
+    <!-- image ----------------->
+
+    <div class="w-[100%]">
+        <img class="relative h-full w-full rounded-xl object-cover" src="@Url.Content("~/lib/image/image-1.jpg")" alt="My Image" />
+    </div>
+
+    <!-- form ----------------->
+
+    <form asp-controller="Login" 
+          asp-action="SubmitLogin" 
+          method="post" 
+          class="mx-auto w-full space-y-6 rounded-xl bg-white p-8 shadow-md">
+
+        <!-- ✅ Success message -->
+
+        @if (TempData["RegisterSuccess"] is not null)
+        {
+            <div class="mb-4 rounded-lg bg-green-100 p-3 text-xs text-green-800 shadow">
+                @TempData["RegisterSuccess"]
+            </div>
+        }
+
+        <!-- Show all model-level errors -->
+
+        <div asp-validation-summary="All" class="mb-4 text-xs font-bold text-red-500"></div>
+
+
+        <!-- form login ----------------->
+
+        <div>
+            <label asp-for="Email" class="mb-2 block text-xs font-medium text-gray-700">Email</label>
+            <input asp-for="Email" placeholder="Email" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="Email" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <div>
+            <label asp-for="Password" class="mb-2 block text-xs font-medium text-gray-700">Password</label>
+            <input asp-for="Password" type="password" placeholder="Password" class="w-full rounded-lg border border-gray-300 p-3 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            <span asp-validation-for="Password" class="text-xs font-bold text-red-500"></span>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+            <a href="#" class="text-indigo-600 hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-neutral w-full text-xs">Login</button>
+
+        <p class="mt-4 text-center text-xs text-gray-600">
+             Don’t have an account?
+            <a asp-controller="Register" asp-action="Index" class="font-bold text-indigo-600 hover:underline">
+               Register here
+            </a>
+        </p>
+    </form>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+}

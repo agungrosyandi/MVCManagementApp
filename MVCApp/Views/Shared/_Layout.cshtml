@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Supermarket Management</title>
+	<link href="/css/output.css" asp-append-version="true" rel="stylesheet">
+</head>
+<body>
+
+	<!-- navbar -----------------> 
+
+	<header class="relative mx-[5%] h-[10vh] print:hidden">
+		<nav class="flex h-full w-full flex-row items-center justify-between">
+			<h1 class="text-xs font-bold"><a asp-controller="Home" asp-action="Index">Supermarket management</a></h1>
+			<div>
+				<ul class="flex flex-row gap-5 text-xs">
+					<li><a asp-controller="Sales" asp-action="Index">Sell</a></li>
+					<li><a asp-controller="Categories" asp-action="Index">Category</a></li>
+					<li><a asp-controller="Products" asp-action="Index">Product</a></li>
+					<li><a asp-controller="Transactions" asp-action="Index">Transactions</a></li>
+					<li><a asp-controller="Login" asp-action="Index">Login</a></li>
+				</ul>
+			</div>	
+		</nav>
+	</header>	
+
+	<!-- main body ----------------->
+
+	<div class="relative flex w-full flex-col items-center justify-center px-[5%] pb-10">
+		@await RenderSectionAsync("title", required: false)
+		@RenderBody()
+	</div>
+
+	<!-- jquery -->
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+	<!-- inject script javascript -->
+
+	@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>  

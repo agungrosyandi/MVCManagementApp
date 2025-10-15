@@ -1,0 +1,11 @@
+﻿@import "tailwindcss";
+@plugin "daisyui";
+
+body {
+    position: relative;
+    background: #ffffff;
+    width: 100vw;
+    min-height: 100vh;
+    margin: auto;
+    color: black
+}

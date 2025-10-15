@@ -1,0 +1,32 @@
+﻿@using CoreBusiness.Model
+@model IEnumerable<Transaction>
+
+<div class="mt-6 overflow-x-auto rounded-lg shadow-md">
+    <table class="min-w-full divide-y divide-gray-200 bg-white text-left text-xs text-gray-700">
+        <thead class="bg-gray-100">
+            <tr class="text-xs">
+                <th class="px-6 py-3 font-semibold">Cashier Name</th>
+                <th class="px-6 py-3 font-semibold">Nama Produk</th>
+                <th class="px-6 py-3 font-semibold">Date & Time</th>
+                <th class="px-6 py-3 font-semibold">Produk Sebelum Terjual</th>
+                <th class="px-6 py-3 font-semibold">Produk Terjual</th>
+                <th class="px-6 py-3 font-semibold">Sisa Produk</th>
+                <th class="px-6 py-3 font-semibold">Total</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            @foreach (var tran in Model)
+            {
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">@tran.CashierName</td>
+                    <td class="px-6 py-4">@tran.ProductName</td>
+                    <td class="px-6 py-4">@tran.TimeStamp.ToString("MM/dd hh:mm")</td>
+                    <td class="px-6 py-4">@tran.BeforeQuantity</td>
+                    <td class="px-6 py-4">@tran.SoldQuantity</td>
+                    <td class="px-6 py-4">@(tran.BeforeQuantity - tran.SoldQuantity)</td>
+                    <td class="px-6 py-4">@string.Format("{0:c}", tran.SoldQuantity * tran.Price)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
